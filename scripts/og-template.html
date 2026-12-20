@@ -1,0 +1,27 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Gambetta; src: url("../src/fonts/Gambetta-Variable.woff2") format("woff2"); font-weight: 300 700; }
+@font-face { font-family: Gambetta; src: url("../src/fonts/Gambetta-VariableItalic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; }
+@font-face { font-family: Plex; src: url("../src/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+* { margin: 0; box-sizing: border-box; }
+body { width: 1200px; height: 630px; background: #F2EDE4; color: #161513; font-family: Gambetta, serif; position: relative; overflow: hidden; }
+.rule { position: absolute; left: 56px; right: 56px; height: 3px; background: #161513; }
+.mono { font-family: Plex, monospace; text-transform: uppercase; letter-spacing: .14em; font-size: 17px; color: #66615A; }
+.top { position: absolute; top: 34px; left: 56px; right: 56px; display: flex; justify-content: space-between; }
+.bottom { position: absolute; bottom: 30px; left: 56px; right: 56px; display: flex; justify-content: space-between; }
+h1 { position: absolute; left: 56px; top: 118px; font-weight: 400; font-size: var(--size, 118px); line-height: .92; letter-spacing: -.02em; max-width: var(--maxw, 760px); }
+em { color: #D9401C; }
+.kpi { position: absolute; left: 56px; bottom: 88px; font-size: 44px; color: #D9401C; }
+img { position: absolute; right: 40px; bottom: 58px; height: 520px; }
+.ghost { position: absolute; right: 80px; top: 80px; font-style: italic; font-size: 260px; color: #CFC6B8; line-height: 1; }
+</style></head>
+<body>
+<div class="rule" style="top: 78px"></div>
+<div class="rule" style="bottom: 74px"></div>
+<div class="top mono"><span id="kicker">Aina Noor presents</span><span id="right">Senior Digital Marketer</span></div>
+<img id="portrait" src="../public/photos/aina-noor-portrait-800.webp" alt="">
+<h1 id="title">I turn ad spend into <em>real buyers.</em></h1>
+<p class="kpi" id="kpi"></p>
+<div class="bottom mono"><span id="foot">Meta Ads · Social Media · Creative Strategy</span><span>Multan · Worldwide</span></div>
+</body></html>

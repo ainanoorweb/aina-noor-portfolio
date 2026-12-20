@@ -1,0 +1,199 @@
+@import "tailwindcss";
+
+/* ───────── Daylight Edition tokens ───────── */
+:root {
+  --paper: #f2ede4;
+  --paper-2: #e9e2d6;
+  --ink: #161513;
+  --graphite: #7a756c;
+  /* graphite darkened just enough to pass WCAG AA for small text on paper */
+  --graphite-text: #5f5a53;
+  --vermilion: #d9401c;
+  /* deeper vermilion for small text and button fills (AA with paper text) */
+  --vermilion-deep: #c2370f;
+  --slate: #3a4a5c;
+  --rule: #cfc6b8;
+  /* secondary text on the ink scene (AA) */
+  --paper-dim: #aaa398;
+
+  --ease-cut: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --letterbox-gap: 6vh;
+  --letterbox-top: max(6vh, 80px);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-graphite-text: var(--graphite-text);
+  --color-vermilion: var(--vermilion);
+  --color-vermilion-deep: var(--vermilion-deep);
+  --color-slate: var(--slate);
+  --color-rule: var(--rule);
+  --color-paper-dim: var(--paper-dim);
+  --font-display: var(--font-gambetta), Georgia, serif;
+  --font-sans: var(--font-general-sans), system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --breakpoint-xs: 400px;
+}
+
+@media (min-width: 1024px) { :root { --letterbox-top: var(--letterbox-gap); } }
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: clip; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(17px, 0.95rem + 0.25vw, 19px);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern";
+}
+
+::selection { background: var(--vermilion); color: var(--paper); }
+
+/* Visible vermilion focus rings everywhere */
+:focus-visible {
+  outline: 2px solid var(--vermilion);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@layer components {
+/* ───────── Type roles ───────── */
+.display {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.display em, .display i { font-style: italic; }
+.mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+.mono-sm { font-size: 11px; }
+.mono-lg { font-size: 13px; }
+.tabular { font-variant-numeric: tabular-nums; }
+.measure { max-width: 62ch; }
+
+/* Masked line reveals (SplitText) */
+.split-line { overflow: clip; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+/* ───────── Buttons ───────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.6em;
+  font-family: var(--font-sans); font-weight: 600; font-size: 16px; line-height: 1;
+  padding: 1em 1.5em; border-radius: 999px;
+  transition: background-color .4s var(--ease-cut), color .4s var(--ease-cut), border-color .4s var(--ease-cut), transform .4s var(--ease-cut);
+  white-space: nowrap;
+}
+.btn-primary { background: var(--vermilion-deep); color: var(--paper); }
+.btn-primary:hover { background: var(--ink); }
+.btn-ghost { border: 1px solid var(--ink); color: var(--ink); }
+.btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.btn-ghost-light { border: 1px solid var(--paper); color: var(--paper); }
+.btn-ghost-light:hover { background: var(--paper); color: var(--ink); }
+.link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .5s var(--ease-cut); padding-bottom: 2px; }
+.link-u:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+/* ───────── Honesty tags ───────── */
+.tag {
+  display: inline-flex; align-items: center; gap: 0.5em;
+  font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0.3em 0.65em; border: 1px solid currentColor; border-radius: 999px; line-height: 1.2; white-space: nowrap;
+}
+.tag-dot { width: 6px; height: 6px; border-radius: 99px; background: var(--vermilion); display: inline-block; }
+
+}
+
+/* ───────── Grain overlay ───────── */
+.grain {
+  position: fixed; inset: -50%; z-index: 90; pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.08  0 0 0 0 0.08  0 0 0 0 0.07  0 0 0 1.4 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+/* Animated grain on desktop only: on touch devices it stays still (battery, and it never lets the screen settle). */
+@media (min-width: 1024px) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .grain { animation: grain-step 1s steps(8) infinite; }
+}
+@keyframes grain-step {
+  0% { transform: translate(0, 0); } 12.5% { transform: translate(-3%, 2%); } 25% { transform: translate(2%, -4%); }
+  37.5% { transform: translate(-5%, -1%); } 50% { transform: translate(4%, 3%); } 62.5% { transform: translate(-1%, 5%); }
+  75% { transform: translate(5%, -2%); } 87.5% { transform: translate(-4%, -5%); } 100% { transform: translate(0, 0); }
+}
+
+/* ───────── Sprockets ───────── */
+.sprockets {
+  background-image: radial-gradient(circle, transparent 0, transparent 0), repeating-linear-gradient(to bottom, transparent 0 6px, var(--paper) 6px 14px, transparent 14px 20px);
+}
+.sprocket-row {
+  height: 14px;
+  background-image: linear-gradient(to right, var(--paper) 0 10px, transparent 10px 22px);
+  background-size: 22px 8px; background-repeat: repeat-x; background-position: 6px center;
+}
+
+/* ───────── Progressive enhancement: hide only when JS + motion are available ───────── */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] { opacity: 0; }
+  .js [data-focus-pull] { opacity: 0; filter: blur(12px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}
+
+/* Custom cursor only on fine pointers */
+@media (pointer: fine) {
+  .has-cursor, .has-cursor a, .has-cursor button, .has-cursor [role="button"] { cursor: none; }
+  .has-cursor input, .has-cursor textarea, .has-cursor select { cursor: auto; }
+}
+
+.sr-only-focusable:not(:focus) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .5s; }
+
+/* Countdown leader: only shown when the head script flags a first visit */
+.leader { display: none; }
+.show-leader .leader { display: flex; }
+.show-leader body { overflow: hidden; }
+
+dialog.scene-menu:not([open]) { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-split] { opacity: 0; }
+}
+
+.hero-wait [data-hero="fade"], .hero-wait [data-hero="aina"], .hero-wait [data-hero="presents"] { opacity: 0; }
+
+/* ───────── Film strip (desktop, JS) ───────── */
+.strip-on .strip-viewport { overflow: visible; }
+.strip-on .strip-track { display: flex; flex-wrap: nowrap; width: max-content; gap: 2.2vw; padding-block: 2.5vh; }
+.strip-on .strip-item { width: calc(min(68vh, 78vw) * 2 / 3); }
+.strip-on .strip-end { display: block; }
+
+/* Marquee */
+.marquee { animation: marquee 38s linear infinite; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-clap] { opacity: 0; }
+}
+.leader-run .leader-sweep { animation: leader-sweep .6s linear 3; }
+@keyframes leader-sweep { from { stroke-dashoffset: var(--c); } to { stroke-dashoffset: 0; } }
